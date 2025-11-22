@@ -1,0 +1,64 @@
+PIN = "9785"
+balance = 5820
+
+print("Welcome to the BOB ATM")
+
+attempts = 0
+while attempts <3:
+    user_pin = input("Enter your 4-digit PIN: ")
+    if user_pin == PIN:
+        print("PIN accepted")
+        break
+    else:
+        attempts += 1
+        print(f"Invalid PIN. You have {3 - attempts} attempts remaining.")
+else:
+    print("Too many incorrect PIN attempts. Your card is temp. blocked. Please try again after 24 hours.")
+    
+
+#ATM MENU
+while True:
+    print("\n--- ATM Menu ---")
+    print("1. Check Balance")
+    print("2. Withdraw")
+    print("3. Deposit")
+    print("4. Exit")
+
+    choice = input("Enter your choice (1-4): ")
+
+    if choice == '1':
+        print(f"Your current balance is: Rs{balance:.2f}")
+        print("THANK YOU")
+        break
+    elif choice == '2':
+        try:
+            amount = float(input("Enter amount to withdraw: Rs"))
+            if amount <= 0:
+                print("Withdrawal amount must be positive.")
+                break
+            elif amount > balance:
+                print("Insufficient funds.")
+                break
+            else:
+                balance -= amount
+                print(f"Withdrawal successful. New balance: Rs{balance:.2f}")
+                break
+        except ValueError:
+            print("Invalid amount. Please enter a number.")
+            break
+    elif choice == '3':
+        amount = float(input("Enter amount for Deposit money: "))
+        add_amount = amount+balance
+        print("Your New Balance is: ",add_amount)
+        print("THANK YOU")
+        break
+
+    elif choice == '4':
+        print("Thank you for using the BOB ATM. SEE YOU SOON!")
+        break
+        
+    else:
+        print("Invalid choice. Please select a number between 1 and 4.")
+        
+    
+    
